@@ -18,8 +18,8 @@ public class Main{
         float totalSplit = total/people;
         float tipSplit = tip/people;
 
-        System.out.println("The total bill (including tip) is: " + total);
-        System.out.println("Each persons split is: $" + totalSplit + " (includes tip of $" + tipSplit + ")");
+        System.out.printf("The total bill (including tip) is: $%.2f\n", total);
+        System.out.printf("Each persons split is: $%.2f (includes tip of $%.2f)", totalSplit, tipSplit);
     }
 }
 
