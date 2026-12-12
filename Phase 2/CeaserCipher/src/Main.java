@@ -27,7 +27,7 @@ public class Main {
                             String stringToDecrypt = sc.nextLine();
                             System.out.println("Please enter the cipher key");
                             int decryptionKey = Integer.parseInt(sc.nextLine());
-                            System.out.println("The decrypted text is: " + decode(stringToDecrypt, decryptionKey));
+                            System.out.println("The decrypted text is: " + encode(stringToDecrypt, decryptionKey * -1));
                             break;
                     }
                 }
@@ -38,11 +38,33 @@ public class Main {
     }
 
     public static String encode(String stringToEncode, int shift) {
-        return "Hello";
+        String encodedString = "";
+        char[] charArray = stringToEncode.toCharArray();
+        for (char c : charArray) {
+            int tempShift = shift;
+            if (c >= 'a' && c <= 'z') {
+                if (shift > 0) {
+                    if (c + shift > 'z') {
+                        tempShift -= 26;
+                    }
+                } else if (shift < 0) {
+                    if (c + shift < 'a') {
+                        tempShift += 26;
+                    }
+                }
+            } else if (c >= 'A' && c <= 'Z') {
+                if (shift > 0) {
+                    if (c + shift > 'Z') {
+                        tempShift -= 26;
+                    }
+                } else if (shift < 0) {
+                    if (c + shift < 'A') {
+                        tempShift += 26;
+                    }
+                }
+            }
+            encodedString += (char) (c + tempShift);
+        }
+        return encodedString;
     }
-
-    public static String decode(String stringToDecode, int shift) {
-        return "Hello";
-    }
-
 }
